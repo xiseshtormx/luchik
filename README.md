@@ -1,5 +1,7 @@
 # Лучик
 
+[![CI](https://github.com/xiseshtormx/luchik/actions/workflows/ci.yml/badge.svg)](https://github.com/xiseshtormx/luchik/actions/workflows/ci.yml)
+
 Полнофункциональное веб-приложение для выбора психолога, онлайн-записи и бережного наблюдения за своим состоянием между консультациями. Проект объединяет публичный каталог, ролевые кабинеты, дневник настроения, отзывы, расписание и защищённый чат.
 
 ![Главная страница Лучика](docs/screenshots/home-desktop.png)
