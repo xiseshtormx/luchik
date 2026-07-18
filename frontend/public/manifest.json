@@ -1,0 +1,10 @@
+{
+  "short_name": "Лучик",
+  "name": "Лучик — психологическая поддержка онлайн",
+  "description": "Подбор психолога, онлайн-запись и дневник состояния.",
+  "lang": "ru",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#ff7a45",
+  "background_color": "#fff8f3"
+}

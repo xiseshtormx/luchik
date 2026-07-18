@@ -1,0 +1,46 @@
+# Dependencies and build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+coverage/
+.tmp/
+
+# Local environment
+.env
+.env.*
+!.env.example
+*.local
+
+# Runtime and private user data
+/uploads/*
+!/uploads/avatars/
+/uploads/avatars/*
+!/uploads/avatars/.gitkeep
+!/uploads/avatars/.htaccess
+backend/storage/chat/*
+!backend/storage/chat/.gitkeep
+backend/uploads/chat/*
+!backend/uploads/chat/.gitkeep
+!backend/uploads/chat/.htaccess
+
+# Local archives and logs
+*.zip
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Unused local design drafts
+frontend/public/logo192.png
+frontend/public/logo512.png
+frontend/public/favicon.ico
+frontend/public/images/auth-bg.jpg
+frontend/public/images/Псих*.jpg
+frontend/public/images/тест.png

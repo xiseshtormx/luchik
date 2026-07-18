@@ -1,0 +1,256 @@
+/* ===== ОСНОВНЫЕ СТИЛИ ===== */
+* {
+  box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #ffebd8;
+  color: #222;
+}
+
+/* Общий контейнер для выравнивания контента */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== ПРЕМИАЛЬНАЯ ПОЛОСА ПРОКРУТКИ ===== */
+
+/* Для Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 122, 69, 0.705);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.76);
+}
+
+/* Для Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.12) transparent;
+}
+/* Оптимизация скролла */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-route-loading {
+  min-height: 58vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 96px 20px 48px;
+  color: #74665f;
+  background: #fff8f3;
+}
+
+.app-route-loading p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.app-route-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 112, 67, 0.18);
+  border-top-color: #ff7043;
+  border-radius: 50%;
+  animation: app-route-spin 700ms linear infinite;
+}
+
+@keyframes app-route-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Ускоряем скролл */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Для плавности на мобилках */
+@media (max-width: 768px) {
+  .reveal {
+    transition: all 0.3s ease;
+  }
+}
+/* ===== ADAPTIVE HARDENING V1 ===== */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+body {
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-x: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  touch-action: manipulation;
+}
+
+@supports not (overflow-x: clip) {
+  html,
+  body,
+  #root {
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    background: #fff7f1;
+  }
+}
+
+/* ===== MOBILE REVEAL SAFETY FIX =====
+   На телефонах отключаем скрытие блоков через .reveal до срабатывания IntersectionObserver.
+   Это убирает эффект «пустого блока», который появляется до тапа/скролла в мобильном viewport. */
+@media (max-width: 768px) {
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .footer-luxe {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}
+
+/* === LUCHIK DIPLOMA QA POLISH V14 === */
+:root {
+  --luchik-page-max: 1280px;
+  --luchik-mobile-x: 16px;
+  --luchik-mobile-radius: 22px;
+  --luchik-calm-bg: #fff8f3;
+  --luchik-calm-surface: #ffffff;
+  --luchik-calm-surface-soft: #fff3ea;
+  --luchik-calm-text: #241c18;
+  --luchik-calm-muted: #74665f;
+  --luchik-calm-accent: #ff7043;
+  --luchik-calm-border: rgba(255, 112, 67, 0.16);
+  --luchik-calm-shadow: 0 16px 42px rgba(93, 54, 36, 0.08);
+  --luchik-header-desktop: var(--header-height, 88px);
+  --luchik-header-mobile: 74px;
+  --luchik-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  overflow-x: hidden;
+  scroll-padding-top: calc(var(--luchik-header-desktop) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  min-width: 320px;
+  background: var(--luchik-calm-bg);
+  color: var(--luchik-calm-text);
+}
+
+img, video, canvas, svg {
+  max-width: 100%;
+}
+
+button, a, input, textarea, select {
+  touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+  html { scroll-padding-top: calc(var(--luchik-header-mobile) + env(safe-area-inset-top, 0px)); }
+
+  body {
+    background: linear-gradient(180deg, #fffaf6 0%, #fff5ee 100%);
+  }
+
+  .container,
+  .home-container,
+  .how-container,
+  .reviews-container,
+  .about-container,
+  .specialists-container,
+  .specialist-profile-container,
+  .profile-container {
+    width: min(100% - 32px, var(--luchik-page-max)) !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal.active,
+  .reveal-left.active,
+  .reveal-right.active,
+  .reveal-scale.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  [class*='orb'],
+  [class*='ambient'],
+  [class*='bg-one'],
+  [class*='bg-two'] {
+    animation-duration: 0.001ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}

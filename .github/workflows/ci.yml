@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: luchik_db
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -u root -proot --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      LUCHIK_DB_HOST: 127.0.0.1
+      LUCHIK_DB_PORT: 3306
+      LUCHIK_DB_NAME: luchik_db
+      LUCHIK_DB_USER: root
+      LUCHIK_DB_PASSWORD: root
+      LUCHIK_ALLOWED_ORIGINS: http://127.0.0.1:8081
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mysqli, mbstring, fileinfo
+          coverage: none
+
+      - name: Install frontend dependencies
+        run: npm ci --prefix frontend
+
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Test frontend
+        run: npm test
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Audit production dependencies
+        run: npm audit --prefix frontend --omit=dev --audit-level=high
+
+      - name: Lint PHP
+        run: find backend -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Load database schema and demo data
+        run: |
+          mysql -h 127.0.0.1 -u root -proot < backend/database_schema.sql
+          mysql -h 127.0.0.1 -u root -proot < backend/demo_seed.sql
+
+      - name: Smoke-test API
+        run: |
+          php -S 127.0.0.1:8081 -t . > /tmp/luchik-php.log 2>&1 &
+          server_pid=$!
+          trap 'kill $server_pid' EXIT
+          sleep 2
+          bash tests/smoke-api.sh http://127.0.0.1:8081
